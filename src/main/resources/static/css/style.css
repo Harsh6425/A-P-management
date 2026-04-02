@@ -1,0 +1,813 @@
+/* ===================================================================
+   CATS - College Attendance & Tracking System
+   Premium Orange Theme with Modern Aesthetics
+   =================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  /* Orange Theme Colors */
+  --primary: #f97316;
+  --primary-dark: #ea580c;
+  --primary-light: #fb923c;
+  --primary-lighter: #fed7aa;
+  --primary-subtle: #fff7ed;
+
+  /* Accent Colors */
+  --accent-orange: #f97316;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+
+  /* Status Colors */
+  --success: #22c55e;
+  --success-light: #86efac;
+  --warning: #eab308;
+  --warning-light: #fde047;
+  --danger: #ef4444;
+  --danger-light: #fca5a5;
+  --info: #0ea5e9;
+
+  /* Neutrals */
+  --dark: #1c1917;
+  --dark-warm: #292524;
+  --gray-50: #fafaf9;
+  --gray-100: #f5f5f4;
+  --gray-200: #e7e5e4;
+  --gray-300: #d6d3d1;
+  --gray-400: #a8a29e;
+  --gray-500: #78716c;
+  --gray-600: #57534e;
+  --gray-700: #44403c;
+  --gray-800: #292524;
+  --white: #ffffff;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #f97316 0%,
+    #ea580c 50%,
+    #c2410c 100%
+  );
+  --gradient-warm: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+  --gradient-sunset: linear-gradient(
+    135deg,
+    #fb923c 0%,
+    #f97316 50%,
+    #ea580c 100%
+  );
+  --gradient-sidebar: linear-gradient(180deg, #1c1917 0%, #292524 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-orange: 0 4px 14px 0 rgba(249, 115, 22, 0.35);
+  --shadow-orange-lg: 0 10px 30px -5px rgba(249, 115, 22, 0.4);
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%);
+  margin: 0;
+  min-height: 100vh;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* ===================================================================
+   Page Layout
+   =================================================================== */
+.page-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===================================================================
+   Sidebar - Dark Theme with Orange Accents
+   =================================================================== */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--gradient-sidebar);
+  color: white;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-header {
+  padding: 1.75rem 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-header i {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 1.5rem 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin: 0.25rem 0.75rem;
+}
+
+.sidebar-nav li a {
+  display: flex;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  color: var(--gray-300);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-nav li a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: -1;
+  border-radius: var(--border-radius);
+}
+
+.sidebar-nav li a:hover {
+  color: white;
+  transform: translateX(4px);
+}
+
+.sidebar-nav li a:hover::before {
+  width: 100%;
+  opacity: 0.15;
+}
+
+.sidebar-nav li a.active {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-orange);
+}
+
+.sidebar-nav li a.active::before {
+  display: none;
+}
+
+.sidebar-nav li a i {
+  font-size: 1.2rem;
+  width: 24px;
+}
+
+/* ===================================================================
+   Main Content
+   =================================================================== */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 2rem 2.5rem;
+  min-height: 100vh;
+}
+
+.main-content h1,
+.main-content .h2 {
+  color: var(--dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ===================================================================
+   Stat Cards - Orange Themed
+   =================================================================== */
+.stat-card {
+  background: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--gray-200);
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card h5 {
+  color: var(--gray-500);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.stat-number {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-icon {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3.5rem;
+  opacity: 0.1;
+  color: var(--primary);
+}
+
+.stat-card.total {
+  border-left: 4px solid var(--primary);
+}
+.stat-card.total .stat-number {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-card.present {
+  border-left: 4px solid var(--success);
+}
+.stat-card.present .stat-number {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-card.absent {
+  border-left: 4px solid var(--danger);
+}
+.stat-card.absent .stat-number {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-card.late {
+  border-left: 4px solid var(--warning);
+}
+.stat-card.late .stat-number {
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===================================================================
+   Content Cards
+   =================================================================== */
+.content-card {
+  background: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: all 0.2s ease;
+}
+
+.content-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.content-card h5 {
+  color: var(--dark);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.content-card h5 i {
+  color: var(--primary);
+  margin-right: 0.5rem;
+}
+
+/* ===================================================================
+   Tables - Enhanced
+   =================================================================== */
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: var(--primary-subtle);
+  border-bottom: 2px solid var(--primary-lighter);
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+}
+
+.table tbody td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--gray-200);
+  color: var(--gray-700);
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--primary-subtle);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===================================================================
+   Buttons - Orange Theme
+   =================================================================== */
+.btn {
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  padding: 0.625rem 1.25rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  box-shadow: var(--shadow-orange);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-orange-lg);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  background: transparent;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-orange);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border: none;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #16a34a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+}
+
+.btn-outline-success {
+  color: var(--success);
+  border: 2px solid var(--success);
+}
+
+.btn-outline-success:hover {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border: none;
+  color: var(--dark);
+}
+
+.btn-outline-warning {
+  color: var(--warning);
+  border: 2px solid var(--warning);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: none;
+}
+
+.btn-outline-danger {
+  color: var(--danger);
+  border: 2px solid var(--danger);
+}
+
+.btn-outline-danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--gray-200);
+  border: none;
+  color: var(--gray-700);
+}
+
+.btn-secondary:hover {
+  background: var(--gray-300);
+  color: var(--dark);
+}
+
+.btn-outline-secondary {
+  border-color: var(--gray-300);
+  color: var(--gray-600);
+}
+
+/* Button Sizes */
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* ===================================================================
+   Form Controls - Orange Accents
+   =================================================================== */
+.form-control,
+.form-select {
+  border-radius: var(--border-radius);
+  border: 2px solid var(--gray-300);
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+  background: var(--white);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+  outline: none;
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+}
+
+/* ===================================================================
+   Badges - Enhanced
+   =================================================================== */
+.badge {
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 50px;
+  letter-spacing: 0.02em;
+}
+
+.badge.bg-primary {
+  background: var(--gradient-primary) !important;
+}
+
+.badge.bg-success {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+}
+
+.badge.bg-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: var(--dark) !important;
+}
+
+.badge.bg-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+}
+
+.badge.bg-info {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+}
+
+.badge.bg-secondary {
+  background: var(--gray-500) !important;
+}
+
+/* ===================================================================
+   Modals - Orange Theme
+   =================================================================== */
+.modal-content {
+  border-radius: var(--border-radius-xl);
+  border: none;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.modal-header {
+  background: var(--primary-subtle);
+  border-bottom: 1px solid var(--primary-lighter);
+  padding: 1.5rem;
+}
+
+.modal-title {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.modal-body {
+  padding: 1.75rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--gray-200);
+  padding: 1.25rem 1.75rem;
+  background: var(--gray-50);
+}
+
+/* ===================================================================
+   Progress Bars
+   =================================================================== */
+.progress {
+  background: var(--gray-200);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--gradient-primary);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.progress-bar.bg-success {
+  background: linear-gradient(90deg, #22c55e, #16a34a) !important;
+}
+
+.progress-bar.bg-warning {
+  background: linear-gradient(90deg, #f59e0b, #d97706) !important;
+}
+
+.progress-bar.bg-danger {
+  background: linear-gradient(90deg, #ef4444, #dc2626) !important;
+}
+
+/* ===================================================================
+   Alerts
+   =================================================================== */
+.alert {
+  border-radius: var(--border-radius);
+  border: none;
+  padding: 1rem 1.25rem;
+}
+
+.alert-primary {
+  background: var(--primary-subtle);
+  color: var(--primary-dark);
+  border-left: 4px solid var(--primary);
+}
+
+/* ===================================================================
+   Avatar
+   =================================================================== */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-orange);
+}
+
+/* ===================================================================
+   Radio Button Cards (for attendance)
+   =================================================================== */
+.btn-check + .btn-outline-success,
+.btn-check + .btn-outline-warning,
+.btn-check + .btn-outline-danger {
+  border-width: 2px;
+}
+
+.btn-check:checked + .btn-outline-success {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+
+.btn-check:checked + .btn-outline-warning {
+  background: var(--warning);
+  border-color: var(--warning);
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.3);
+}
+
+.btn-check:checked + .btn-outline-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+
+/* ===================================================================
+   Cards
+   =================================================================== */
+.card {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-header {
+  background: var(--primary-subtle);
+  border-bottom: 1px solid var(--primary-lighter);
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+}
+
+/* ===================================================================
+   Scrollbar
+   =================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ===================================================================
+   Responsive
+   =================================================================== */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 80px;
+  }
+
+  .sidebar-header {
+    padding: 1.25rem;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .sidebar-header i {
+    font-size: 1.75rem;
+  }
+
+  .sidebar-nav li a {
+    padding: 1rem;
+    justify-content: center;
+  }
+
+  .sidebar-nav li a span,
+  .sidebar-nav li a:not(.active)::after {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 80px;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem;
+  }
+
+  .stat-card {
+    padding: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  .content-card {
+    padding: 1.25rem;
+  }
+}
+
+/* ===================================================================
+   Print Styles
+   =================================================================== */
+@media print {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .btn {
+    display: none;
+  }
+
+  .stat-card,
+  .content-card {
+    box-shadow: none;
+    border: 1px solid var(--gray-300);
+  }
+}
+
+/* ===================================================================
+   Animations
+   =================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card,
+.content-card {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.stat-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.stat-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.stat-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
